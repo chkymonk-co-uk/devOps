@@ -1,0 +1,76 @@
+version: 1.0
+symbol: BTC-USDT
+check_interval_seconds: 30
+alerts:
+- name: buy_price_above_72000
+  description: Buy when price breaks above $72,000 AND trend bullish
+  condition: price > 72000 and sma_5 > sma_10
+  action: buy
+  size: 0.01
+  enabled: true
+- name: sell_price_below_71000
+  description: Sell when price drops below $71,000 AND trend bearish
+  condition: price < 71000 and sma_5 < sma_10
+  action: sell
+  size: 0.01
+  enabled: true
+- name: buy_price_dip_71500
+  description: Buy on dip to $71,500 AND trend bullish
+  condition: price < 71500 and sma_5 > sma_10
+  action: buy
+  size: 0.01
+  enabled: true
+- name: rsi_oversold_buy
+  description: Buy when RSI(14) is oversold (<30) AND trend bullish
+  condition: rsi(14) < 30 and sma_5 > sma_10
+  action: buy
+  size: 0.01
+  enabled: true
+- name: rsi_overbought_sell
+  description: Sell when RSI(14) is overbought (>70) AND trend bearish
+  condition: rsi(14) > 70 and sma_5 < sma_10
+  action: sell
+  size: 0.01
+  enabled: true
+- name: macd_bullish_crossover
+  description: Buy on MACD bullish crossover AND trend bullish
+  condition: macd > signal and sma_5 > sma_10
+  action: buy
+  size: 0.01
+  enabled: true
+- name: macd_bearish_crossover
+  description: Sell on MACD bearish crossover AND trend bearish
+  condition: macd < signal and sma_5 < sma_10
+  action: sell
+  size: 0.01
+  enabled: true
+- name: bb_oversold_buy
+  description: Buy when price touches lower Bollinger Band AND trend bullish
+  condition: close < bb_lower and sma_5 > sma_10
+  action: buy
+  size: 0.01
+  enabled: true
+- name: bb_overbought_sell
+  description: Sell when price touches upper Bollinger Band AND trend bearish
+  condition: close > bb_upper and sma_5 < sma_10
+  action: sell
+  size: 0.01
+  enabled: true
+- name: mean_reversion_buy
+  description: Buy on fast MA (5) crossing above slow MA (10)
+  condition: sma_5 > sma_10
+  action: buy
+  size: 0.01
+  enabled: true
+- name: mean_reversion_sell
+  description: Sell on fast MA (5) crossing below slow MA (10)
+  condition: sma_5 < sma_10
+  action: sell
+  size: 0.01
+  enabled: true
+risk_management:
+  max_open_positions: 5
+  max_position_size_btc: 0.1
+  stop_loss_percent: 2.0
+  take_profit_percent: 3.0
+  trailing_stop_percent: 1.5
