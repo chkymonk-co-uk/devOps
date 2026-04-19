@@ -1,0 +1,10 @@
+{
+  "passphrase": "your-secret-passphrase",
+  "symbol": "BTC-USDT",
+  "action": "buy",
+  "size": 0.01,
+  "price": 72000.50,
+  "timestamp": "2026-04-13T18:15:00Z",
+  "strategy": "mean_reversion",
+  "comment": "Optional comment field"
+}
